@@ -20,7 +20,7 @@ Founder Question/Idea
     ↓
 FastAPI Endpoint
     ↓
-ChromaDB Semantic Search (Top 5 chunks)
+ChromaDB Semantic Search (Top 5 chunks) 0657225797
     ↓
 Ollama Embedding (nomic-embed-text)
     ↓
