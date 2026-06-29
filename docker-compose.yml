@@ -1,0 +1,35 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: kb-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    restart: unless-stopped
+    # After first start, pull the models once:
+    #   docker exec kb-ollama ollama pull nomic-embed-text
+    #   docker exec kb-ollama ollama pull qwen2.5:0.5b
+
+  api:
+    build: .
+    container_name: kb-api
+    ports:
+      - "8000:8000"
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      CHROMA_DB_PATH: /app/chroma_db
+      EMBEDDING_MODEL: nomic-embed-text
+      LLM_MODEL: qwen2.5:0.5b
+      COLLECTION_NAME: company_knowledge
+      ENVIRONMENT: production
+      # API_KEY: set-a-strong-key-in-production
+    volumes:
+      - chroma_data:/app/chroma_db
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+volumes:
+  ollama_models:
+  chroma_data:
